@@ -35,7 +35,7 @@ A FastAPI-based REST API for managing university academic information, including
 
 - **Framework**: FastAPI
 - **Database ORM**: SQLModel (SQLAlchemy + Pydantic)
-- **Authentication**: JWT (python-jose) with bcrypt password hashing
+- **Authentication**: JWT (PyJWT) with bcrypt password hashing
 - **Encryption**: ShieldCipher for symmetric encryption
 - **Web Scraping**: BeautifulSoup4 and Requests for SIIAU integration
 - **Python Version**: 3.10+

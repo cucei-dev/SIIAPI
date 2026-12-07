@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timedelta
 
-from jose import jwt
+import jwt
 from passlib.context import CryptContext
 from ShieldCipher.encryption.symmetric import decrypt as sc_decrypt
 from ShieldCipher.encryption.symmetric import encrypt as sc_encrypt
@@ -57,19 +57,42 @@ def create_refresh_token(data: RefreshTokenData) -> Token:
     return Token(token=JWT, data=data, token_hash=HASH)
 
 
+def _decode_payload(token: str) -> dict:
+    """Verifica firma, expiración y audiencia de un JWT.
+
+    Mantiene la semántica que tenía python-jose: el claim ``aud`` es opcional
+    (los refresh tokens no lo incluyen), pero si está presente debe coincidir
+    con ``APP_ENV``; un ``aud`` nulo o con formato inválido se rechaza.
+    """
+    payload = jwt.decode(
+        token,
+        settings.SECRET_KEY,
+        algorithms=[settings.ALGORITHM],
+        options={"verify_aud": False},
+    )
+
+    if "aud" in payload:
+        audience = payload["aud"]
+        if isinstance(audience, str):
+            audience = [audience]
+        if (
+            not isinstance(audience, list)
+            or any(not isinstance(aud, str) for aud in audience)
+            or settings.APP_ENV not in audience
+        ):
+            raise jwt.InvalidAudienceError("Invalid audience")
+
+    return payload
+
+
 def check_token(token: str, token_type: str) -> dict | None:
     try:
-        payload = jwt.decode(
-            token,
-            settings.SECRET_KEY,
-            algorithms=[settings.ALGORITHM],
-            audience=settings.APP_ENV,
-        )
+        payload = _decode_payload(token)
         if payload.get("type") == token_type:
             return payload
         else:
             return None
-    except jwt.JWTError:
+    except jwt.PyJWTError:
         return None
 
 

@@ -1,26 +1,26 @@
 [project]
 name = "siiapi"
-version = "1.3.1"
+version = "1.3.3"
 description = "API del Sistema Integral de Información y Administración Universitaria"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "alembic>=1.18.4",
     "beautifulsoup4>=4.14.3",
     "fastapi[standard]>=0.135.3",
     "passlib>=1.7.4",
     "psycopg2-binary>=2.9.11",
-    "python-jose[cryptography]>=3.5.0",
+    "pyjwt>=2.15.1",
     "requests>=2.33.1",
     "shieldcipher>=1.2.1",
     "sqlmodel>=0.0.38",
-    "Mako>=1.3.11",
+    "Mako>=1.4.2",
     "python-multipart>=0.0.26",
 ]
 
 [dependency-groups]
 dev = [
-    "black>=26.3.1",
+    "black>=26.10.1",
     "faker>=40.13.0",
     "flake8>=7.3.0",
     "httpx>=0.28.1",
