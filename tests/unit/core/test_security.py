@@ -4,8 +4,8 @@ Unit tests for core security module
 
 from datetime import datetime, timedelta
 
+import jwt
 import pytest
-from jose import jwt
 
 from app.core.config import settings
 from app.core.security import (check_token, create_access_token,
