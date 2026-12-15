@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import jwt
 from passlib.context import CryptContext
@@ -23,8 +23,7 @@ def verify_password(
 
 
 def create_access_token(data: AccessTokenData) -> Token:
-    # now = datetime.now(timezone.utc)
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     expire = now + timedelta(days=1)
 
     data.exp = int(expire.timestamp())
@@ -41,8 +40,7 @@ def create_access_token(data: AccessTokenData) -> Token:
 
 
 def create_refresh_token(data: RefreshTokenData) -> Token:
-    # now = datetime.now(timezone.utc)
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     expire = now + timedelta(days=1)
 
     data.exp = int(expire.timestamp())

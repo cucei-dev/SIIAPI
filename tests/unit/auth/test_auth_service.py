@@ -2,7 +2,7 @@
 Unit tests for auth service
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
 import pytest
@@ -200,8 +200,8 @@ class TestAuthServiceLogout:
         mock_refresh_token.is_active = True
         mock_refresh_token.user_agent = "Test Agent"
         mock_refresh_token.ip_address = "127.0.0.1"
-        mock_refresh_token.expires_at = datetime.now() + timedelta(days=1)
-        mock_refresh_token.created_at = datetime.now() - timedelta(hours=1)
+        mock_refresh_token.expires_at = datetime.now(timezone.utc) + timedelta(days=1)
+        mock_refresh_token.created_at = datetime.now(timezone.utc) - timedelta(hours=1)
         mock_refresh_token.user = test_user
         mock_refresh_token.user_id = test_user.id
         mock_refresh_token.jti = "test-jti"
@@ -283,7 +283,7 @@ class TestAuthServiceLogout:
         mock_refresh_token.is_active = True
         mock_refresh_token.user_agent = "Test Agent"
         mock_refresh_token.ip_address = "127.0.0.1"
-        mock_refresh_token.expires_at = datetime.now() - timedelta(days=1)
+        mock_refresh_token.expires_at = datetime.now(timezone.utc) - timedelta(days=1)
 
         refresh_token_service = Mock()
         refresh_token_service.get_refresh_token.return_value = mock_refresh_token

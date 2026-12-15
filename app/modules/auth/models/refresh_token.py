@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from pydantic import ConfigDict
 from sqlmodel import Field, Relationship, SQLModel
@@ -11,7 +11,7 @@ class RefreshToken(SQLModel, table=True):
     token_hash: str = Field(index=True, unique=True)
     jti: str = Field(index=True, unique=True)
 
-    created_at: datetime = Field(default_factory=datetime.now())
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     expires_at: datetime | None = Field(default=None, nullable=True)
     is_active: bool = Field(default=True)
 

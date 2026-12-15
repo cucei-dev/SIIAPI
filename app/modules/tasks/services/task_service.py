@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, time
+from datetime import datetime, time, timezone
 from typing import Any, Optional
 
 import requests
@@ -218,8 +218,12 @@ class TasksService:
         if not periodo_str or periodo_str == "":
             return None, None
         inicio_str, fin_str = periodo_str.split(" - ")
-        periodo_inicio = datetime.strptime(inicio_str, "%d/%m/%y")
-        periodo_fin = datetime.strptime(fin_str, "%d/%m/%y")
+        periodo_inicio = datetime.strptime(inicio_str, "%d/%m/%y").replace(
+            tzinfo=timezone.utc
+        )
+        periodo_fin = datetime.strptime(fin_str, "%d/%m/%y").replace(
+            tzinfo=timezone.utc
+        )
         return periodo_inicio, periodo_fin
 
     def _parse_horas(

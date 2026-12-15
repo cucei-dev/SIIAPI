@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlmodel import Session, func, select
 
@@ -43,14 +43,14 @@ class RefreshTokenRepository:
 
         if filters.get("expired") is not None:
             if filters["expired"]:
-                statement = statement.where(RefreshToken.expires_at < datetime.now())
+                statement = statement.where(RefreshToken.expires_at < datetime.now(timezone.utc))
                 total_statement = total_statement.where(
-                    RefreshToken.expires_at < datetime.now()
+                    RefreshToken.expires_at < datetime.now(timezone.utc)
                 )
             else:
-                statement = statement.where(RefreshToken.expires_at > datetime.now())
+                statement = statement.where(RefreshToken.expires_at > datetime.now(timezone.utc))
                 total_statement = total_statement.where(
-                    RefreshToken.expires_at > datetime.now()
+                    RefreshToken.expires_at > datetime.now(timezone.utc)
                 )
 
         if filters.get("is_active") is not None:
