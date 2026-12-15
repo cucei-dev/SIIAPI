@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlmodel import Session, func, or_, select
 
@@ -69,7 +69,7 @@ class UserRepository:
         return users, total
 
     def update(self, data: User) -> User:
-        data.updated_at = datetime.now()
+        data.updated_at = datetime.now(timezone.utc)
         self.session.add(data)
         self.session.commit()
         self.session.refresh(data)

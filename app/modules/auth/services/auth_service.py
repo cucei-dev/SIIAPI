@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.core.exceptions import (BadRequestException, ForbiddenException,
                                  UnauthorizedException)
@@ -38,7 +38,7 @@ class AuthService:
         if not user.is_active:
             raise ForbiddenException("User is inactive.")
 
-        user.last_login = datetime.now()
+        user.last_login = datetime.now(timezone.utc)
         self.user_repository.update(user)
 
         return self.create_tokens(
@@ -65,8 +65,8 @@ class AuthService:
                 user_id=user.id,
                 token_hash=refresh_token.token_hash,
                 jti=refresh_token.data.jti,
-                created_at=datetime.fromtimestamp(refresh_token.data.iat),
-                expires_at=datetime.fromtimestamp(refresh_token.data.exp),
+                created_at=datetime.fromtimestamp(refresh_token.data.iat, tz=timezone.utc),
+                expires_at=datetime.fromtimestamp(refresh_token.data.exp, tz=timezone.utc),
                 user_agent=login_data.user_agent,
                 ip_address=login_data.ip_address,
             )
@@ -108,10 +108,10 @@ class AuthService:
         ):
             raise UnauthorizedException("Refresh token is invalid.")
 
-        if refresh_token.expires_at < datetime.now():
+        if refresh_token.expires_at < datetime.now(timezone.utc):
             raise UnauthorizedException("Refresh token is expired.")
 
-        if refresh_token.created_at > datetime.now():
+        if refresh_token.created_at > datetime.now(timezone.utc):
             raise UnauthorizedException("Refresh token is not yet valid.")
 
         if not refresh_token.user.is_active:

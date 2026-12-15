@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -69,10 +69,10 @@ def get_current_user(
     if not existing_refresh_token.is_active:
         raise UnauthorizedException("Refresh token is inactive.")
 
-    if existing_refresh_token.expires_at < datetime.now():
+    if existing_refresh_token.expires_at < datetime.now(timezone.utc):
         raise UnauthorizedException("Refresh token has expired.")
 
-    if existing_refresh_token.created_at > datetime.now():
+    if existing_refresh_token.created_at > datetime.now(timezone.utc):
         raise UnauthorizedException("Refresh token is not yet valid.")
 
     if not existing_refresh_token.user.is_active:
